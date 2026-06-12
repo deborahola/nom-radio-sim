@@ -1,0 +1,218 @@
+body {
+    background-color: skyblue;
+    font-family: "Helvetica", Arial, sans-serif;
+    margin: 20px;
+    padding: 20px;
+}
+
+.application {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0);
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.userinfo {
+    color: black;
+    font-size: 1.1em;
+    margin-left: 20px;
+    margin-bottom: 5px;
+}
+
+.instruction {
+    color: black;
+    font-size: 1.1em;
+    margin-left: 10px;
+    padding-bottom: 10px;
+}
+
+.controls {
+    margin-top: 30px;
+
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.control-group {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #ecf0f1;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+    padding-top: 5px;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    min-width: 120px;
+    margin-top: 10px;
+}
+button:hover {
+    background-color: #2980b9;
+}
+
+#loadStreamButton, #startSimulatorButton {
+    background-color: #27ae60;
+    font-weight: bold;
+}
+#loadStreamButton:hover, #startSimulatorButton:hover {
+    background-color: #219653;
+}
+
+#stopAllButton, #stopSimulatorButton {
+    font-weight: bold;
+    background-color: #e74c3c;
+}
+#stopAllButton:hover {
+    background-color: #c0392b;
+}
+
+#stopSimulatorButton:disabled {
+    background: linear-gradient(145deg, #7f8c8d, #95a5a6);
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.slider-container {
+    background-color: white;
+    border-radius: 3px;
+    margin: 15px 0;
+    padding: 10px;
+}
+
+label {
+    font-weight: normal;
+    color: #2c3e50;
+    margin-right: 20px;
+    display: inline-block;
+    min-width: 120px;
+    cursor: pointer;
+    margin: 8px 20px 8px 0;
+}
+
+input[type="range"] {
+    width: 220px;
+    margin: 0 20px;
+    vertical-align: middle;
+    appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: #7f8c8d;
+    outline: none;
+}
+
+input[type="radio"], input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: #3498db;
+}
+
+#masterVolumeValue, #speechVolumeValue {
+    display: inline-block;
+    min-width: 50px;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+#statusDisplay {
+    background-color: rgba(236, 240, 241, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+}
+#statusDisplay p {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+#statusDisplay strong {
+    color: #1abc9c;
+}
+
+#currentContext, #currentStream, #activeFilters, #lastNotification, #notificationCount {
+    color: #9b59b6;
+    font-weight: bold;
+}
+
+fieldset {
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    font-weight: bold;
+    color: #2c3e50;
+    padding: 0 10px;
+}
+
+
+@keyframes highlight {
+    0% { background-color: rgba(241, 196, 15, 0.1); }
+    50% { background-color: rgba(241, 196, 15, 0.3); }
+    100% { background-color: rgba(241, 196, 15, 0.1); }
+}
+.highlight {
+    animation: highlight 1s ease;
+}
+
+
+@media (max-width: 768px) {
+    .application {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .control-group {
+        padding: 15px;
+    }
+
+    input[type="range"] {
+        width: 70%;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+}

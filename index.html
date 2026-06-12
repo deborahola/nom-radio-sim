@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nomadic Radio Simulator</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="lib.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="application">
+    <div>
+        <h1>
+            Nomadic Radio Simulator<br>
+        </h1>
+        <h2>
+            Instructions:
+        </h2>
+        <ul>
+            <li class="instruction">
+                Select a context to hear appropriate background sounds.
+            </li>
+            <li class="instruction">
+                Choose an event stream to load notifications.
+            </li>
+            <li class="instruction">
+                Use checkboxes to filter specific notification types.
+            </li>
+            <li class="instruction">
+                The auditory notification system adapts sounds based on context and priority.
+            </li>
+        </ul>
+    </div>
+    <hr>
+    <div class="controls">
+        <div class="control-group">
+            <h3>Simulator Controls</h3>
+            <button id="startSimulatorButton">Start Simulator</button>
+            <button id="stopSimulatorButton" disabled>Stop Simulator</button>
+            <p class="instruction">Start the simulator to begin processing notifications</p>
+        </div>
+
+        <div class="control-group">
+            <h3>Context</h3>
+            <form id="contextForm">
+                <fieldset>
+                    <label><input type="radio" name="context" value="workingout" checked/>Working Out</label>
+                    <label><input type="radio" name="context" value="walking"/>Walking</label>
+                    <label><input type="radio" name="context" value="socializing"/>Socializing</label>
+                    <label><input type="radio" name="context" value="presenting"/>Presenting</label>
+                </fieldset>
+            </form>
+        </div>
+
+        <div class="control-group">
+            <h3>Event Stream</h3>
+            <form id="streamForm">
+                <fieldset>
+                    <label><input type="radio" name="stream" value="1" checked/>Stream 1</label>
+                    <label><input type="radio" name="stream" value="2"/>Stream 2</label>
+                    <label><input type="radio" name="stream" value="3"/>Stream 3</label>
+                </fieldset>
+            </form>
+            <button id="loadStreamButton">Load Stream</button>
+            <button id="stopAllButton">Stop All</button>
+        </div>
+
+        <div class="control-group">
+            <h3>Filter Notifications</h3>
+            <form id="filterForm">
+                <fieldset>
+                    <label><input type="checkbox" name="filter" value="Tweet" checked/>Tweets</label>
+                    <label><input type="checkbox" name="filter" value="Email" checked/>Emails</label>
+                    <label><input type="checkbox" name="filter" value="TextMessage" checked/>Texts</label>
+                    <label><input type="checkbox" name="filter" value="PhoneCall" checked/>Calls</label>
+                    <label><input type="checkbox" name="filter" value="VoiceMail" checked/>Voicemails</label>
+                </fieldset>
+            </form>
+        </div>
+
+        <div class="control-group">
+            <h3>Current Status</h3>
+            <div id="statusDisplay">
+                <p><strong>Context:</strong> <span id="currentContext">Working Out</span></p>
+                <p><strong>Stream:</strong> <span id="currentStream">1</span></p>
+                <p><strong>Active Filters:</strong> <span id="activeFilters">All</span></p>
+                <p><strong>Last Notification:</strong> <span id="lastNotification">None yet</span></p>
+                <p><strong>Notifications Processed:</strong> <span id="notificationCount">0</span></p>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <h3>Volume Controls</h3>
+            <div class="slider-container">
+                <label for="masterVolume">Master Volume: </label>
+                <input type="range" id="masterVolume" min="0" max="100" value="70">
+                <span id="masterVolumeValue">70%</span>
+            </div>
+            <div class="slider-container">
+                <label for="speechVolume">Speech Volume: </label>
+                <input type="range" id="speechVolume" min="0" max="100" value="80">
+                <span id="speechVolumeValue">80%</span>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>
